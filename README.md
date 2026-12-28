@@ -1,0 +1,115 @@
+> **English** | [Tiếng Việt](README.vi.md)
+
+# vdb-mariadb-agent-kit
+
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml)
+
+> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the
+> MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+
+Connect AI coding agents (Claude Code, Codex, Cursor, VS Code Copilot) to
+**HiTechCloud vDB MariaDB** — the managed MariaDB service — safely, using the
+**official [MariaDB AI Plugins](https://github.com/mariadb/ai-plugins)** and its
+`mariadb-shell` MCP server. This kit does not fork or copy the official plugins; it adds:
+
+* **`vdb-agent-kit` CLI** — generates and validates least-privilege MCP accounts
+  (`readonly`, `explain`, `migrator`) with `REQUIRE SSL`, `MAX_USER_CONNECTIONS` and a
+  statement time limit.
+* **SQL templates** in [`sql/`](sql) for people who prefer plain SQL.
+* **HiTechCloud agent skills** in [Agent Skills](https://agentskills.io) format:
+  sizing, secure connection, HA/backup responsibilities, version compatibility.
+* **A step-by-step guide**: [docs/agents.md](docs/agents.md).
+
+## Quick start
+
+```sh
+pipx install git+https://github.com/hitechcloudvn/vdb-mariadb-agent-kit
+export VDB_AGENT_PASSWORD='<new-password-from-your-secret-manager>'
+vdb-agent-kit grants --role readonly --db app
+```
+
+Output:
+
+```sql
+-- vdb-agent-kit: role=readonly db=app
+CREATE USER IF NOT EXISTS 'mcp_ro_app'@'%' IDENTIFIED BY '...';
+ALTER USER 'mcp_ro_app'@'%' REQUIRE SSL WITH MAX_USER_CONNECTIONS 5 MAX_STATEMENT_TIME 30;
+GRANT SELECT, SHOW VIEW ON `app`.* TO 'mcp_ro_app'@'%';
+```
+
+Apply and verify against your vDB service (connection details from the customer portal
+https://my.hitechcloud.vn):
+
+```sh
+export VDB_ADMIN_HOST='<your-vdb-host>' VDB_ADMIN_USER='<admin-user>' VDB_ADMIN_SSL_CA=vdb-ca.pem
+read -rs VDB_ADMIN_PASSWORD && export VDB_ADMIN_PASSWORD
+vdb-agent-kit grants --role readonly --db app --apply
+vdb-agent-kit validate --role readonly --db app      # exit 1 if privileges drifted
+```
+
+Then install the official plugin and register the connection:
+
+```text
+/plugin marketplace add mariadb/ai-plugins      # Claude Code
+/plugin install dev@mariadb
+```
+
+```sh
+mariadb-shell -- mcp setup --addConnection='mariadb://mcp_ro_app@<your-vdb-host>:3306' \
+  --passwordEnv=VDB_AGENT_PASSWORD --nonInteractive
+```
+
+Full instructions for every agent: **[docs/agents.md](docs/agents.md)**.
+
+## CLI reference
+
+| Command | Purpose |
+|---|---|
+| `vdb-agent-kit roles` | list roles |
+| `vdb-agent-kit grants --role R --db DB [--apply] [--revoke]` | print / apply / drop the account |
+| `vdb-agent-kit validate --role R --db DB` | compare `SHOW GRANTS` + `SHOW CREATE USER` with the role |
+| `vdb-agent-kit lint-skills [skills]` | lint `SKILL.md` frontmatter and house rules |
+
+Options: `--user`, `--host` (default `%`), `--max-connections`, `--max-statement-time`,
+`--no-global` (skip `PROCESS`), `--no-require-ssl` (local sandboxes only),
+`--password-env VAR` (default `VDB_AGENT_PASSWORD`), `--generate-password`.
+Passwords are never accepted as command-line arguments. Admin connection for
+`--apply`/`validate`: `VDB_ADMIN_HOST`, `VDB_ADMIN_PORT`, `VDB_ADMIN_USER`,
+`VDB_ADMIN_PASSWORD`, `VDB_ADMIN_SSL_CA` (TLS is always used).
+
+## Skills
+
+| Skill | Use |
+|---|---|
+| [vdb-mariadb-sizing](skills/vdb-mariadb-sizing/SKILL.md) | plan + order options from a workload brief (never prices — see the [product page](https://hitechcloud.vn/en/vdb-mariadb/)) |
+| [vdb-mariadb-connect](skills/vdb-mariadb-connect/SKILL.md) | TLS, IP allow list, private VPC, read replicas, MCP connection |
+| [vdb-mariadb-ha-backup](skills/vdb-mariadb-ha-backup/SKILL.md) | HA and backup retention; HiTechCloud vs customer responsibilities |
+| [vdb-mariadb-version-compat](skills/vdb-mariadb-version-compat/SKILL.md) | 11.4 LTS vs 10.11 LTS; MariaDB Vector needs 11.8 |
+
+vDB MariaDB currently offers 11.4 LTS and 10.11 LTS; MariaDB Vector needs 11.8+.
+MariaDB Vector is not available on vDB yet; run vector demos on a local MariaDB 11.8 container.
+
+## Development
+
+```sh
+pip install -e '.[dev]'
+ruff check . && ruff format --check . && mypy && pytest
+# integration (needs Docker): TLS MariaDB on port 3311
+MARIADB_ROOT_PASSWORD=dev-root-pw scripts/start-mariadb-tls.sh 11.4 3311 /tmp/vdb-certs
+VDB_ADMIN_HOST=127.0.0.1 VDB_ADMIN_PORT=3311 VDB_ADMIN_USER=root \
+VDB_ADMIN_PASSWORD=dev-root-pw VDB_ADMIN_SSL_CA=/tmp/vdb-certs/ca.pem pytest -m integration
+```
+
+CI runs unit tests, skill lint, and integration tests on MariaDB **10.11** and **11.4**
+(the vDB versions): it applies each role, checks `SHOW GRANTS`, and asserts that
+writes are denied for `readonly`/`explain` and that non-TLS logins are refused.
+
+## Related
+
+* Official MariaDB AI Plugins: https://github.com/mariadb/ai-plugins (GPL-2.0)
+* vDB MariaDB: https://hitechcloud.vn/en/vdb-mariadb/
+* Terraform module: https://github.com/hitechcloudvn/vdb-mariadb-terraform
+
+## License
+
+Apache-2.0 — see [LICENSE](LICENSE).

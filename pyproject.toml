@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vdb-mariadb-agent-kit"
+version = "0.1.0"
+description = "Least-privilege MariaDB accounts and HiTechCloud skills for AI coding agents using the official MariaDB AI Plugins with vDB MariaDB"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "HiTechCloud" }]
+dependencies = ["PyMySQL>=1.1"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Database",
+  "Environment :: Console",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+vdb-agent-kit = "vdb_agent_kit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hitechcloudvn/vdb-mariadb-agent-kit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pymysql", "pymysql.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+markers = ["integration: needs a running MariaDB (VDB_TEST_* env vars)"]
+addopts = "-m 'not integration'"
+pythonpath = ["src"]
