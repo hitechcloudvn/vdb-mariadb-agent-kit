@@ -117,7 +117,7 @@ mkdir -p .claude/skills && cp -r vdb-mariadb-agent-kit/skills/* .claude/skills/
 | `vdb-mariadb-sizing` | picks plan + order options from a workload brief (no prices) |
 | `vdb-mariadb-connect` | TLS, IP allow list, VPC, read replicas, MCP connection |
 | `vdb-mariadb-ha-backup` | HA and backup options; what HiTechCloud vs the customer manages |
-| `vdb-mariadb-version-compat` | 10.11 vs 11.4; MariaDB Vector needs 11.8 (not on vDB today) |
+| `vdb-mariadb-version-compat` | 10.11 / 11.4 / 11.8; MariaDB Vector needs 11.8 |
 
 ## 5. Try it
 

@@ -84,10 +84,10 @@ Passwords are never accepted as command-line arguments. Admin connection for
 | [vdb-mariadb-sizing](skills/vdb-mariadb-sizing/SKILL.md) | plan + order options from a workload brief (never prices — see the [product page](https://hitechcloud.vn/en/vdb-mariadb/)) |
 | [vdb-mariadb-connect](skills/vdb-mariadb-connect/SKILL.md) | TLS, IP allow list, private VPC, read replicas, MCP connection |
 | [vdb-mariadb-ha-backup](skills/vdb-mariadb-ha-backup/SKILL.md) | HA and backup retention; HiTechCloud vs customer responsibilities |
-| [vdb-mariadb-version-compat](skills/vdb-mariadb-version-compat/SKILL.md) | 11.4 LTS vs 10.11 LTS; MariaDB Vector needs 11.8 |
+| [vdb-mariadb-version-compat](skills/vdb-mariadb-version-compat/SKILL.md) | 11.8 / 11.4 / 10.11 LTS; MariaDB Vector needs 11.8 |
 
-vDB MariaDB currently offers 11.4 LTS and 10.11 LTS; MariaDB Vector needs 11.8+.
-MariaDB Vector is not available on vDB yet; run vector demos on a local MariaDB 11.8 container.
+vDB MariaDB offers 11.8 LTS, 11.4 LTS and 10.11 LTS; MariaDB Vector needs 11.8.
+Keep a local MariaDB 11.8 container for development; moving to vDB only changes the DSN.
 
 ## Development
 
@@ -100,7 +100,7 @@ VDB_ADMIN_HOST=127.0.0.1 VDB_ADMIN_PORT=3311 VDB_ADMIN_USER=root \
 VDB_ADMIN_PASSWORD=dev-root-pw VDB_ADMIN_SSL_CA=/tmp/vdb-certs/ca.pem pytest -m integration
 ```
 
-CI runs unit tests, skill lint, and integration tests on MariaDB **10.11** and **11.4**
+CI runs unit tests, skill lint, and integration tests on MariaDB **10.11**, **11.4** and **11.8**
 (the vDB versions): it applies each role, checks `SHOW GRANTS`, and asserts that
 writes are denied for `readonly`/`explain` and that non-TLS logins are refused.
 

@@ -27,7 +27,9 @@ that fits and grow.
 
 - Region: Hà Nội (Tier III DC), TP. Hồ Chí Minh – VNG Data Center (Tier III),
   TP. Hồ Chí Minh – Tân Thuận (TTEPZ). Choose the region closest to the application servers.
-- Engine version: MariaDB 11.4 LTS or MariaDB 10.11 LTS.
+- Engine version: MariaDB 11.8 LTS, 11.4 LTS or 10.11 LTS (11.8 for MariaDB Vector).
+  Via User API/Terraform the order form currently has option ids for 11.4 and 10.11 only;
+  for 11.8 choose it in the customer portal or ask support.
 - High availability: single node; primary + 1 replica (automatic failover); 3-node cluster.
 - Backup retention: 7 days (included), 14 days, 30 days.
 - Extra NVMe storage (GB), read replicas (count), private VPC connection (no charge),

@@ -84,10 +84,10 @@ Mật khẩu không bao giờ nhận qua tham số dòng lệnh. Kết nối qu�
 | [vdb-mariadb-sizing](skills/vdb-mariadb-sizing/SKILL.md) | chọn gói + tuỳ chọn theo mô tả tải (không nêu giá — xem [trang sản phẩm](https://hitechcloud.vn/vdb-mariadb/)) |
 | [vdb-mariadb-connect](skills/vdb-mariadb-connect/SKILL.md) | TLS, danh sách IP, VPC riêng, read replica, kết nối MCP |
 | [vdb-mariadb-ha-backup](skills/vdb-mariadb-ha-backup/SKILL.md) | HA và thời gian lưu bản sao lưu; phân định trách nhiệm HiTechCloud / khách hàng |
-| [vdb-mariadb-version-compat](skills/vdb-mariadb-version-compat/SKILL.md) | 11.4 LTS so với 10.11 LTS; MariaDB Vector cần 11.8 |
+| [vdb-mariadb-version-compat](skills/vdb-mariadb-version-compat/SKILL.md) | 11.8 / 11.4 / 10.11 LTS; MariaDB Vector cần 11.8 |
 
-vDB MariaDB hiện cung cấp 11.4 LTS và 10.11 LTS; MariaDB Vector cần 11.8 trở lên.
-MariaDB Vector chưa có trên vDB; các demo vector chạy trên container MariaDB 11.8 cục bộ.
+vDB MariaDB cung cấp 11.8 LTS, 11.4 LTS và 10.11 LTS; MariaDB Vector cần 11.8.
+Khi phát triển, hãy giữ một container MariaDB 11.8 cục bộ; chuyển sang vDB chỉ cần đổi DSN.
 
 (Nội dung skill viết bằng tiếng Anh để agent dùng chung; agent vẫn trả lời bằng tiếng Việt
 nếu bạn hỏi bằng tiếng Việt.)
@@ -103,7 +103,7 @@ VDB_ADMIN_HOST=127.0.0.1 VDB_ADMIN_PORT=3311 VDB_ADMIN_USER=root \
 VDB_ADMIN_PASSWORD=dev-root-pw VDB_ADMIN_SSL_CA=/tmp/vdb-certs/ca.pem pytest -m integration
 ```
 
-CI chạy unit test, kiểm tra skill và kiểm thử tích hợp trên MariaDB **10.11** và **11.4**
+CI chạy unit test, kiểm tra skill và kiểm thử tích hợp trên MariaDB **10.11**, **11.4** và **11.8**
 (các phiên bản của vDB): áp dụng từng vai trò, kiểm tra `SHOW GRANTS`, xác nhận
 `readonly`/`explain` bị từ chối khi ghi và đăng nhập không TLS bị từ chối.
 

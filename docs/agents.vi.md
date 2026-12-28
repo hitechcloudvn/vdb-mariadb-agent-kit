@@ -117,7 +117,7 @@ mkdir -p .claude/skills && cp -r vdb-mariadb-agent-kit/skills/* .claude/skills/
 | `vdb-mariadb-sizing` | chọn gói + tuỳ chọn đặt hàng theo mô tả tải (không nêu giá) |
 | `vdb-mariadb-connect` | TLS, danh sách IP, VPC, read replica, kết nối MCP |
 | `vdb-mariadb-ha-backup` | tuỳ chọn HA và sao lưu; phần HiTechCloud quản lý và phần khách hàng tự lo |
-| `vdb-mariadb-version-compat` | 10.11 so với 11.4; MariaDB Vector cần 11.8 (vDB chưa có) |
+| `vdb-mariadb-version-compat` | 10.11 / 11.4 / 11.8; MariaDB Vector cần 11.8 |
 
 ## 5. Thử ngay
 
