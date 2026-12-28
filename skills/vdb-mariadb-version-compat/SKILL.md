@@ -24,9 +24,12 @@ lists option ids for 11.4 and 10.11 only. For 11.8, choose it in the customer po
 - 11.4+ servers enable TLS out of the box with auto-generated certificates and 11.4+
   clients verify server certificates by default; on any version, use the CA from the
   customer portal.
-- All three versions have the UCA 14.0.0 collations (added in 10.10), e.g.
-  `utf8mb4_uca1400_ai_ci` and `utf8mb4_uca1400_vietnamese_ai_ci` for Vietnamese sorting
-  and accent-insensitive search.
+- All three versions have the UCA 14.0.0 collations (added in 10.10):
+  - `utf8mb4_uca1400_vietnamese_ai_ci`: Vietnamese alphabet order; ignores tone marks and
+    case, but đ, ă, â, ê, ô, ơ, ư stay distinct letters (`'pho' <> 'phở'`,
+    `'nguyen' <> 'Nguyễn'`, `'nguyên' = 'Nguyễn'`).
+  - `utf8mb4_uca1400_ai_ci`: ignores all marks (`'pho' = 'phở'`) — use it for mark-free
+    search, e.g. users typing without diacritics.
 - 11.x uses the new optimizer cost model (from 11.0); re-check `EXPLAIN` for critical
   queries after upgrading from 10.11.
 
