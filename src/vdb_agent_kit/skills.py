@@ -3,7 +3,7 @@
 Rules follow the Agent Skills format: YAML frontmatter with ``name`` (lowercase letters,
 digits and hyphens, max 64 chars, equal to the folder name) and ``description``
 (non-empty, max 1024 chars). We also enforce house rules: no prices in skills, and
-any skill that mentions MariaDB Vector must say that vDB does not offer 11.8 yet.
+any skill that mentions MariaDB Vector must say that it needs 11.8.
 """
 
 from __future__ import annotations

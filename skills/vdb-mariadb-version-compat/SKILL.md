@@ -7,9 +7,9 @@ description: Choose between MariaDB 11.8 LTS, 11.4 LTS and 10.11 LTS on HiTechCl
 
 vDB MariaDB offers **MariaDB 11.8 LTS**, **11.4 LTS** and **10.11 LTS**.
 
-Ordering note: when ordering through the User API or Terraform, the order form currently
-lists option ids for 11.4 and 10.11 only. For 11.8, choose it in the customer portal
-(https://my.hitechcloud.vn) or ask support. Never invent an option id.
+Ordering note: 11.8 LTS is selectable in the order form and API, like 11.4 (default) and
+10.11. Take option ids from the product configuration (for example the
+`hitechcloud_product_config` data source); never invent one.
 
 ## Choosing
 

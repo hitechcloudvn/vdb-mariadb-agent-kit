@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.1] - 2026-12-29
+
+### Changed
+- Skills: MariaDB 11.8 LTS is selectable in the vDB order form and API (no longer "portal or support only").
+- version-compat skill: precise semantics of `utf8mb4_uca1400_vietnamese_ai_ci` vs `utf8mb4_uca1400_ai_ci`.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

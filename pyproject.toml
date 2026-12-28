@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vdb-mariadb-agent-kit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Least-privilege MariaDB accounts and HiTechCloud skills for AI coding agents using the official MariaDB AI Plugins with vDB MariaDB"
 readme = "README.md"
 license = "Apache-2.0"
