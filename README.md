@@ -1,18 +1,24 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="Agent accounts and skills for vDB MariaDB: Least-privilege database accounts and skills for AI coding agents that work with vDB MariaDB"></p>
 
-# vdb-mariadb-agent-kit
+# Agent accounts and skills for vDB MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml)
+**English** · [Tiếng Việt](README.vi.md)
 
-> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the
-> MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+A command line tool and four agent skills for teams that connect Claude Code, Codex, Cursor or VS Code Copilot to HiTechCloud vDB MariaDB. `vdb-agent-kit` creates one restricted account per agent and later checks that its privileges have not changed. It works next to the official [MariaDB AI Plugins](https://github.com/mariadb/ai-plugins) and does not fork or copy them. Python 3.10 or later.
 
-Connect AI coding agents (Claude Code, Codex, Cursor, VS Code Copilot) to
-**HiTechCloud vDB MariaDB** — the managed MariaDB service — safely, using the
-**official [MariaDB AI Plugins](https://github.com/mariadb/ai-plugins)** and its
-`mariadb-shell` MCP server. This kit does not fork or copy the official plugins; it adds:
+> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
 
-* **`vdb-agent-kit` CLI** — generates and validates least-privilege MCP accounts
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/vdb-mariadb-agent-kit-en.pptx), [PDF](docs/presentation/vdb-mariadb-agent-kit-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the kit adds to the official plugins: Three roles; Drift check; Plain SQL templates; Four agent skills; Passwords stay out of arguments; Skill linter"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Pick a role → Review the SQL → Apply over TLS → Validate → Register in mariadb-shell"></p>
+
+## What it adds
+
+* **`vdb-agent-kit` CLI**: generates and validates least-privilege MCP accounts
   (`readonly`, `explain`, `migrator`) with `REQUIRE SSL`, `MAX_USER_CONNECTIONS` and a
   statement time limit.
 * **SQL templates** in [`sql/`](sql) for people who prefer plain SQL.
@@ -81,7 +87,7 @@ Passwords are never accepted as command-line arguments. Admin connection for
 
 | Skill | Use |
 |---|---|
-| [vdb-mariadb-sizing](skills/vdb-mariadb-sizing/SKILL.md) | plan + order options from a workload brief (never prices — see the [product page](https://hitechcloud.vn/en/vdb-mariadb/)) |
+| [vdb-mariadb-sizing](skills/vdb-mariadb-sizing/SKILL.md) | plan + order options from a workload brief (never prices; see the [product page](https://hitechcloud.vn/en/vdb-mariadb/)) |
 | [vdb-mariadb-connect](skills/vdb-mariadb-connect/SKILL.md) | TLS, IP allow list, private VPC, read replicas, MCP connection |
 | [vdb-mariadb-ha-backup](skills/vdb-mariadb-ha-backup/SKILL.md) | HA and backup retention; HiTechCloud vs customer responsibilities |
 | [vdb-mariadb-version-compat](skills/vdb-mariadb-version-compat/SKILL.md) | 11.8 / 11.4 / 10.11 LTS; MariaDB Vector needs 11.8 |
@@ -90,6 +96,8 @@ vDB MariaDB offers 11.8 LTS, 11.4 LTS and 10.11 LTS; MariaDB Vector needs 11.8.
 Keep a local MariaDB 11.8 container for development; moving to vDB only changes the DSN.
 
 ## Development
+
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml)
 
 ```sh
 pip install -e '.[dev]'
@@ -112,4 +120,8 @@ writes are denied for `readonly`/`explain` and that non-TLS logins are refused.
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Notices](NOTICE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

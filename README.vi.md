@@ -1,18 +1,24 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="Tài khoản và skill cho agent dùng vDB MariaDB: Tài khoản quyền tối thiểu và bộ skill cho AI coding agent làm việc với vDB MariaDB"></p>
 
-# vdb-mariadb-agent-kit
+# Tài khoản và skill cho agent dùng vDB MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml)
+[English](README.md) · **Tiếng Việt**
 
-> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB
-> Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+Một công cụ dòng lệnh và bốn skill cho đội ngũ muốn nối Claude Code, Codex, Cursor hoặc VS Code Copilot vào HiTechCloud vDB MariaDB. `vdb-agent-kit` tạo cho mỗi agent một tài khoản bị giới hạn quyền, sau đó kiểm tra xem quyền có bị thay đổi không. Bộ này dùng kèm [MariaDB AI Plugins](https://github.com/mariadb/ai-plugins) chính thức, không fork và không sao chép. Cần Python 3.10 trở lên.
 
-Kết nối AI coding agent (Claude Code, Codex, Cursor, VS Code Copilot) tới
-**HiTechCloud vDB MariaDB** — dịch vụ MariaDB được quản lý — một cách an toàn, bằng
-**[MariaDB AI Plugins](https://github.com/mariadb/ai-plugins) chính thức** và MCP server
-`mariadb-shell` của nó. Bộ công cụ này không fork hay sao chép plugin chính thức; nó bổ sung:
+> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
 
-* **CLI `vdb-agent-kit`** — sinh và kiểm tra tài khoản MCP quyền tối thiểu
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/vdb-mariadb-agent-kit-vi.pptx), [PDF](docs/presentation/vdb-mariadb-agent-kit-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Bộ này bổ sung gì cho plugin chính thức: Ba vai trò; Phát hiện lệch quyền; Mẫu SQL thuần; Bốn skill cho agent; Không truyền mật khẩu qua tham số; Kiểm tra định dạng skill"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Chọn vai trò → Đọc lại SQL → Áp dụng qua TLS → Kiểm tra → Khai báo cho agent"></p>
+
+## Bộ công cụ bổ sung gì
+
+* **CLI `vdb-agent-kit`**: sinh và kiểm tra tài khoản MCP quyền tối thiểu
   (`readonly`, `explain`, `migrator`) có `REQUIRE SSL`, `MAX_USER_CONNECTIONS` và giới hạn
   thời gian chạy câu lệnh.
 * **Mẫu SQL** trong [`sql/`](sql) cho ai thích dùng SQL thuần.
@@ -81,7 +87,7 @@ Mật khẩu không bao giờ nhận qua tham số dòng lệnh. Kết nối qu�
 
 | Skill | Dùng cho |
 |---|---|
-| [vdb-mariadb-sizing](skills/vdb-mariadb-sizing/SKILL.md) | chọn gói + tuỳ chọn theo mô tả tải (không nêu giá — xem [trang sản phẩm](https://hitechcloud.vn/vdb-mariadb/)) |
+| [vdb-mariadb-sizing](skills/vdb-mariadb-sizing/SKILL.md) | chọn gói + tuỳ chọn theo mô tả tải (không nêu giá; xem [trang sản phẩm](https://hitechcloud.vn/vdb-mariadb/)) |
 | [vdb-mariadb-connect](skills/vdb-mariadb-connect/SKILL.md) | TLS, danh sách IP, VPC riêng, read replica, kết nối MCP |
 | [vdb-mariadb-ha-backup](skills/vdb-mariadb-ha-backup/SKILL.md) | HA và thời gian lưu bản sao lưu; phân định trách nhiệm HiTechCloud / khách hàng |
 | [vdb-mariadb-version-compat](skills/vdb-mariadb-version-compat/SKILL.md) | 11.8 / 11.4 / 10.11 LTS; MariaDB Vector cần 11.8 |
@@ -93,6 +99,8 @@ Khi phát triển, hãy giữ một container MariaDB 11.8 cục bộ; chuyển 
 nếu bạn hỏi bằng tiếng Việt.)
 
 ## Phát triển
+
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-agent-kit/actions/workflows/ci.yml)
 
 ```sh
 pip install -e '.[dev]'
@@ -115,4 +123,8 @@ CI chạy unit test, kiểm tra skill và kiểm thử tích hợp trên MariaDB
 
 ## Giấy phép
 
-Apache-2.0 — xem [LICENSE](LICENSE).
+Apache-2.0, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Thông báo pháp lý](NOTICE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
